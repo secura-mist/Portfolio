@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mishthi Purohit (Swara) — Cybersecurity, Engineering, Design &amp; Music</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Editorial & Technical Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            oxblood: '#531B24',
+            crimson: '#6A2931',
+            taupe: '#C6B7A2',
+            champagne: '#E7D8C3',
+            parchment: '#F3ECE2',
+            sakura: '#E8B4BC',
+            sakuraLight: '#F4D8DC',
+          },
+          fontFamily: {
+            display: ['"Cormorant Garamond"', '"Playfair Display"', 'serif'],
+            serif: ['"Playfair Display"', '"Cormorant Garamond"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ============================================================
+       DUAL THEME VARIABLES
+       Palette: #531B24 | #6A2931 | #C6B7A2 | #E7D8C3 | #F3ECE2
+       Cherry Blossom Blush Accents: #E8B4BC | #F4D8DC
+       ============================================================ */
+    :root,
+    [data-theme="dark"] {
+      --bg-base: #1B080B;
+      --bg-elevated: #260C11;
+      --bg-card: #531B24;
+      --bg-card-soft: rgba(83, 27, 36, 0.58);
+      --bg-header: rgba(27, 8, 11, 0.88);
+      --text-primary: #F3ECE2;
+      --text-secondary: #E7D8C3;
+      --text-muted: #C6B7A2;
+      --border-hairline: rgba(198, 183, 162, 0.44);
+      --border-strong: rgba(231, 216, 195, 0.8);
+      --accent-primary: #E7D8C3;
+      --accent-secondary: #6A2931;
+      --accent-blush: #E8B4BC;
+      --accent-badge-bg: rgba(106, 41, 49, 0.88);
+      --wordmark-stroke: rgba(231, 216, 195, 0.16);
+      --wordmark-fill: rgba(106, 41, 49, 0.42);
+      --petal-main: #F4D8DC;
+      --petal-mid: #E8B4BC;
+      --petal-deep: #C97D8A;
+      --branch-dark: #3B1218;
+      --branch-light: #C6B7A2;
+      --stamen-color: #E7D8C3;
+      --shadow-card: 0 24px 52px -22px rgba(0, 0, 0, 0.78);
+    }
+
+    [data-theme="light"] {
+      --bg-base: #F3ECE2;
+      --bg-elevated: #EAE0D2;
+      --bg-card: #FAF5EE;
+      --bg-card-soft: #E7D8C3;
+      --bg-header: rgba(243, 236, 226, 0.92);
+      --text-primary: #531B24;
+      --text-secondary: #6A2931;
+      --text-muted: #6C564F;
+      --border-hairline: rgba(198, 183, 162, 0.95);
+      --border-strong: rgba(83, 27, 36, 0.62);
+      --accent-primary: #531B24;
+      --accent-secondary: #6A2931;
+      --accent-blush: #6A2931;
+      --accent-badge-bg: #E7D8C3;
+      --wordmark-stroke: rgba(83, 27, 36, 0.14);
+      --wordmark-fill: rgba(231, 216, 195, 0.8);
+      --petal-main: #F4D8DC;
+      --petal-mid: #E8B4BC;
+      --petal-deep: #B56272;
+      --branch-dark: #531B24;
+      --branch-light: #6A2931;
+      --stamen-color: #531B24;
+      --shadow-card: 0 18px 42px -22px rgba(83, 27, 36, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.45s ease, color 0.45s ease;
+      background-image:
+        radial-gradient(circle at 10% 8%, rgba(106, 41, 49, 0.22) 0%, transparent 40%),
+        radial-gradient(circle at 90% 18%, rgba(232, 180, 188, 0.10) 0%, transparent 34%),
+        radial-gradient(circle at 82% 82%, rgba(83, 27, 36, 0.18) 0%, transparent 44%);
+    }
+
+    /* Subtle classical parchment grain */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 45;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Drifting Cherry Blossom Petals Canvas Layer */
+    #petals-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      overflow: hidden;
+    }
+
+    .sakura-petal {
+      position: absolute;
+      top: -40px;
+      will-change: transform, opacity;
+      animation: fallPetal linear infinite;
+      opacity: 0;
+    }
+
+    @keyframes fallPetal {
+      0% {
+        transform: translate3d(0, -5vh, 0) rotate(0deg) rotateX(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.85;
+      }
+      50% {
+        transform: translate3d(var(--drift-x, 45px), 50vh, 0) rotate(190deg) rotateX(45deg);
+        opacity: 0.78;
+      }
+      90% {
+        opacity: 0.65;
+      }
+      100% {
+        transform: translate3d(calc(var(--drift-x, 45px) * -0.4), 108vh, 0) rotate(360deg) rotateX(85deg);
+        opacity: 0;
+      }
+    }
+
+    /* Old Roman Architectural Fluted Side Columns */
+    .roman-fluted-left,
+    .roman-fluted-right {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: 20px;
+      pointer-events: none;
+      z-index: 12;
+      opacity: 0.34;
+      background-image: repeating-linear-gradient(
+        to right,
+        transparent 0px,
+        transparent 4px,
+        var(--border-hairline) 4px,
+        var(--border-hairline) 5px
+      );
+    }
+    .roman-fluted-left {
+      left: 0;
+      border-right: 1px solid var(--border-hairline);
+    }
+    .roman-fluted-right {
+      right: 0;
+      border-left: 1px solid var(--border-hairline);
+    }
+    @media (max-width: 768px) {
+      .roman-fluted-left,
+      .roman-fluted-right {
+        display: none;
+      }
+    }
+
+    /* Classical Double-Rule Cornice Divider with Floral Crest */
+    .roman-cornice {
+      position: relative;
+      height: 16px;
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cornice-crest {
+      background-color: var(--bg-base);
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: background-color 0.45s ease;
+    }
+
+    /* Roman Arch Shape */
+    .roman-arch {
+      border-top-left-radius: 9999px;
+      border-top-right-radius: 9999px;
+      border-bottom-left-radius: 0.5rem;
+      border-bottom-right-radius: 0.5rem;
+    }
+
+    /* Architectural Card */
+    .arch-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease, background-color 0.45s ease;
+    }
+    .arch-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-card);
+    }
+
+    /* Giant Editorial Hero Wordmark */
+    .hero-wordmark {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.1rem, 15.5vw, 13.5rem);
+      letter-spacing: 0.06em;
+      line-height: 0.88;
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--wordmark-stroke);
+      background: linear-gradient(180deg, var(--wordmark-fill) 0%, transparent 94%);
+      -webkit-background-clip: text;
+      user-select: none;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    /* Scroll-Triggered Transition Animations */
+    .reveal {
+      opacity: 0;
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal-up { transform: translateY(34px); }
+    .reveal-left { transform: translateX(-34px); }
+    .reveal-right { transform: translateX(34px); }
+    .reveal-scale { transform: scale(0.95) translateY(18px); }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    @keyframes scrollCueBob {
+      0%, 100% { transform: translateY(0); opacity: 0.7; }
+      50% { transform: translateY(6px); opacity: 1; }
+    }
+    .scroll-cue-arrow {
+      animation: scrollCueBob 2.2s ease-in-out infinite;
+    }
+
+    /* Theme-Aware Buttons */
+    .btn-primary {
+      background-color: var(--accent-secondary);
+      color: #F3ECE2;
+      border: 1px solid var(--border-strong);
+      transition: all 0.3s ease;
+    }
+    .btn-primary:hover {
+      background-color: #531B24;
+      transform: translateY(-1px);
+    }
+    .btn-outline {
+      background-color: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border-hairline);
+      transition: all 0.3s ease;
+    }
+    .btn-outline:hover {
+      border-color: var(--border-strong);
+      background-color: var(--bg-card-soft);
+    }
+
+    /* Active Filter Pill */
+    .pill-active {
+      background-color: #531B24 !important;
+      color: #F3ECE2 !important;
+      border-color: #E7D8C3 !important;
+    }
+    [data-theme="light"] .pill-active {
+      background-color: #531B24 !important;
+      color: #F3ECE2 !important;
+      border-color: #531B24 !important;
+    }
+
+    /* Gentle Branch Sway */
+    @keyframes swayBranchRight {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(1.3deg); }
+    }
+    @keyframes swayBranchLeft {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-1.3deg); }
+    }
+    .branch-sway-right {
+      transform-origin: top right;
+      animation: swayBranchRight 8s ease-in-out infinite;
+    }
+    .branch-sway-left {
+      transform-origin: top left;
+      animation: swayBranchLeft 9s ease-in-out infinite;
+    }
+
+    /* Subtle Audio Wave for @swara.sings */
+    @keyframes barPulse {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+    .audio-bar {
+      transform-origin: bottom;
+      animation: barPulse 1.8s ease-in-out infinite;
+    }
+    .audio-bar:nth-child(2) { animation-delay: 0.2s; }
+    .audio-bar:nth-child(3) { animation-delay: 0.45s; }
+    .audio-bar:nth-child(4) { animation-delay: 0.1s; }
+    .audio-bar:nth-child(5) { animation-delay: 0.35s; }
+
+    .filtered-out {
+      display: none !important;
+    }
+  </style>
+</head>
+<body class="antialiased">
+  <div class="grain-overlay"></div>
+  <div id="petals-layer" aria-hidden="true"></div>
+  <div class="roman-fluted-left"></div>
+  <div class="roman-fluted-right"></div>
+
+  <!-- Shared SVG Symbol for a Layered 5-Petal Sakura Blossom -->
+  <svg width="0" height="0" class="hidden" aria-hidden="true">
+    <defs>
+      <g id="sakura-flower">
+        <path d="M0 0 C-7 -12, -13 -19, -5 -24 C-2 -26, 0 -22, 0 -20 C0 -22, 2 -26, 5 -24 C13 -19, 7 -12, 0 0Z" fill="var(--petal-main)" />
+        <path d="M0 0 C-7 -12, -13 -19, -5 -24 C-2 -26, 0 -22, 0 -20 C0 -22, 2 -26, 5 -24 C13 -19, 7 -12, 0 0Z" fill="var(--petal-mid)" transform="rotate(72)" />
+        <path d="M0 0 C-7 -12, -13 -19, -5 -24 C-2 -26, 0 -22, 0 -20 C0 -22, 2 -26, 5 -24 C13 -19, 7 -12, 0 0Z" fill="var(--petal-main)" transform="rotate(144)" />
+        <path d="M0 0 C-7 -12, -13 -19, -5 -24 C-2 -26, 0 -22, 0 -20 C0 -22, 2 -26, 5 -24 C13 -19, 7 -12, 0 0Z" fill="var(--petal-mid)" transform="rotate(216)" />
+        <path d="M0 0 C-7 -12, -13 -19, -5 -24 C-2 -26, 0 -22, 0 -20 C0 -22, 2 -26, 5 -24 C13 -19, 7 -12, 0 0Z" fill="var(--petal-main)" transform="rotate(288)" />
+        <circle cx="0" cy="0" r="6" fill="var(--petal-deep)" opacity="0.55" />
+        <g stroke="var(--stamen-color)" stroke-width="0.7" opacity="0.9">
+          <line x1="0" y1="0" x2="0" y2="-8" />
+          <line x1="0" y1="0" x2="7.5" y2="-2.5" />
+          <line x1="0" y1="0" x2="4.8" y2="6.5" />
+          <line x1="0" y1="0" x2="-4.8" y2="6.5" />
+          <line x1="0" y1="0" x2="-7.5" y2="-2.5" />
+        </g>
+        <circle cx="0" cy="-8.5" r="1.2" fill="var(--stamen-color)" />
+        <circle cx="8" cy="-2.6" r="1.2" fill="var(--stamen-color)" />
+        <circle cx="5.1" cy="7" r="1.2" fill="var(--stamen-color)" />
+        <circle cx="-5.1" cy="7" r="1.2" fill="var(--stamen-color)" />
+        <circle cx="-8" cy="-2.6" r="1.2" fill="var(--stamen-color)" />
+        <circle cx="0" cy="0" r="2.2" fill="#531B24" />
+      </g>
+      <g id="sakura-bud">
+        <path d="M0 0 C-5 -6, -6 -14, 0 -17 C6 -14, 5 -6, 0 0Z" fill="var(--petal-mid)" />
+        <path d="M-3 -1 C-1 -3, 1 -3, 3 -1 L0 2 Z" fill="var(--branch-dark)" />
+      </g>
+    </defs>
+  </svg>
+
+  <!-- ============================================================
+       NAVBAR
+       ============================================================ -->
+  <header class="sticky top-0 z-30 backdrop-blur-md border-b" style="background-color: var(--bg-header); border-color: var(--border-hairline);">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3 group shrink-0">
+        <span class="w-9 h-9 rounded-full flex items-center justify-center font-display text-lg font-semibold tracking-wider border transition-colors"
+              style="border-color: var(--border-strong); color: var(--accent-primary);">
+          M.P.
+        </span>
+        <span class="hidden sm:inline font-mono text-[11px] uppercase tracking-[0.22em]" style="color: var(--text-muted);">
+          Mishthi Purohit
+        </span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 font-mono text-[11px] uppercase tracking-[0.18em]" style="color: var(--text-muted);">
+        <a href="#pillars" class="hover:opacity-100 opacity-85 transition-opacity">I. Philosophy</a>
+        <a href="#works" class="hover:opacity-100 opacity-85 transition-opacity">II. Works</a>
+        <a href="#experience" class="hover:opacity-100 opacity-85 transition-opacity">III. Craft</a>
+        <a href="#credentials" class="hover:opacity-100 opacity-85 transition-opacity">IV. Credentials</a>
+        <a href="#correspondence" class="hover:opacity-100 opacity-85 transition-opacity">V. Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <button
+          id="theme-toggle"
+          onclick="toggleTheme()"
+          aria-label="Toggle dark and light theme"
+          title="Switch theme"
+          class="w-9 h-9 rounded-full flex items-center justify-center border transition-all hover:scale-105"
+          style="border-color: var(--border-hairline); color: var(--accent-primary); background-color: var(--bg-card-soft);"
+        >
+          <svg id="icon-sun" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="icon-moon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button
+          onclick="openResumeModal('cyber')"
+          class="btn-primary px-4 py-2 rounded-full font-mono text-[11px] uppercase tracking-[0.16em]"
+        >
+          Resumes
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-10">
+    <!-- ============================================================
+         FIRST PAGE COVER (Full-Viewport Editorial Wordmark Slide)
+         ============================================================ -->
+    <section class="relative overflow-hidden min-h-[calc(100vh-4rem)] flex flex-col justify-between pt-8 pb-8 sm:pt-12 sm:pb-10">
+      <!-- Fully Visible Giant Background Editorial Wordmark -->
+      <div id="hero-wordmark" class="hero-wordmark absolute inset-x-0 top-1/2 -translate-y-1/2 text-center font-bold whitespace-nowrap z-0 px-2">
+        MISHTHI
+      </div>
+
+      <!-- Large Detailed Cherry Blossom Branch — TOP LEFT -->
+      <svg class="branch-sway-left hidden sm:block absolute -top-2 -left-2 w-64 md:w-80 lg:w-[26rem] pointer-events-none z-[2]" viewBox="0 0 420 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M-8 14 C65 36, 128 52, 198 106 C248 145, 290 168, 344 184" stroke="var(--branch-dark)" stroke-width="6" stroke-linecap="round" />
+        <path d="M-8 14 C65 36, 128 52, 198 106 C248 145, 290 168, 344 184" stroke="var(--branch-light)" stroke-width="1.2" stroke-linecap="round" opacity="0.55" />
+        <path d="M98 46 C112 96, 108 134, 88 186" stroke="var(--branch-dark)" stroke-width="3.4" stroke-linecap="round" />
+        <path d="M188 99 C228 84, 266 78, 314 66" stroke="var(--branch-dark)" stroke-width="2.8" stroke-linecap="round" />
+        <path d="M242 138 C222 178, 206 206, 178 232" stroke="var(--branch-dark)" stroke-width="2.4" stroke-linecap="round" />
+      </svg>
+
+      <div class="relative z-10 max-w-7xl w-full mx-auto px-5 sm:px-8 flex-1 flex flex-col justify-between">
+        <!-- Eyebrow Metadata -->
+        <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.22em]" style="color: var(--text-muted);">
+          <span class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full" style="background-color: var(--accent-blush); border: 1px solid var(--border-strong);"></span>
+            Editorial Neo-Romanticism &middot; Edition 2026
+          </span>
+          <span>Greater Noida &middot; Bennett University &rsquo;28</span>
+        </div>
+
+        <!-- Centered Hero Portrait over the MISHTHI Wordmark -->
+        <div class="my-auto py-8 flex justify-center">
+          <div class="relative w-full max-w-[280px] sm:max-w-[320px]">
+            <!-- Delicate Sakura Blossom Accent perched on Top-Left of the Arch -->
+            <svg class="absolute -top-4 -left-5 w-20 h-20 pointer-events-none z-20" viewBox="0 0 90 90" fill="none">
+              <path d="M8 72 C24 48, 42 28, 72 16" stroke="var(--branch-dark)" stroke-width="2.6" stroke-linecap="round" />
+              <use href="#sakura-flower" transform="translate(46,32) scale(0.95) rotate(-14)" />
+              <use href="#sakura-flower" transform="translate(28,50) scale(0.72) rotate(22)" />
+              <use href="#sakura-bud" transform="translate(70,17) rotate(68) scale(0.68)" />
+            </svg>
+
+            <!-- Outer Architectural Roman Arch -->
+            <div class="roman-arch p-2.5 border shadow-2xl" style="border-color: var(--border-strong); background-color: var(--bg-elevated);">
+              <div class="roman-arch overflow-hidden relative aspect-[3/4] border" style="border-color: var(--border-hairline); background-color: #1B080B;">
+                <img
+                  id="hero-portrait"
+                  src="cutout.png"
+                  alt="Mishthi Purohit"
+                  onload="document.getElementById('hero-monogram-fallback').classList.add('hidden'); this.classList.remove('hidden');"
+                  onerror="this.classList.add('hidden'); document.getElementById('hero-monogram-fallback').classList.remove('hidden');"
+                  class="w-full h-full object-cover object-top"
+                />
+                <!-- Graceful Fallback if cutout.jpeg isn't in the same folder yet -->
+                <div id="hero-monogram-fallback" class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center" style="background: radial-gradient(circle at 50% 35%, #6A2931 0%, #531B24 55%, #260C11 100%);">
+                  <div class="w-20 h-20 rounded-full border flex items-center justify-center mb-3" style="border-color: #E7D8C3;">
+                    <span class="font-display text-3xl italic" style="color: #F3ECE2;">MP</span>
+                  </div>
+                  <p class="font-display text-xl" style="color: #F3ECE2;">Mishthi Purohit</p>
+                  <p class="font-mono text-[10px] uppercase tracking-[0.16em] mt-2" style="color: #E8B4BC;">
+                    Place cutout.png here
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scroll Cue -->
+        <a href="#intro" class="mx-auto flex flex-col items-center gap-2 font-mono text-[10px] uppercase tracking-[0.28em] opacity-85 hover:opacity-100 transition-opacity" style="color: var(--text-secondary);">
+          <span>Scroll to explore</span>
+          <svg class="scroll-cue-arrow w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14M5 12l7 7 7-7"></path>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         INTRODUCTION BAND (Scrolling Entry into Editorial Bio + Stats)
+         ============================================================ -->
+    <section id="intro" class="relative py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="reveal reveal-left lg:col-span-7 space-y-6 text-center lg:text-left">
+            <p class="font-display italic text-2xl sm:text-3xl" style="color: var(--accent-blush);">
+              Swara &middot; @swara.sings
+            </p>
+            <h1 class="font-display text-6xl sm:text-7xl lg:text-8xl font-semibold leading-[0.94] tracking-tight" style="color: var(--text-primary);">
+              Mishthi<br />
+              <span class="italic font-normal">Purohit</span>
+            </h1>
+            <p class="text-base sm:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0" style="color: var(--text-muted);">
+              Building secure systems, clean interfaces, and creative digital experiences.
+            </p>
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+              <a href="#works" class="btn-primary px-6 py-3.5 rounded-full font-mono text-[11px] uppercase tracking-[0.16em]">
+                Explore Works
+              </a>
+              <button onclick="openResumeModal('cyber')" class="btn-outline px-6 py-3.5 rounded-full font-mono text-[11px] uppercase tracking-[0.16em]">
+                View Resumes
+              </button>
+            </div>
+          </div>
+
+          <div class="reveal reveal-right lg:col-span-5 grid grid-cols-2 gap-4">
+            <div class="arch-card rounded-lg p-6 text-center">
+              <p class="font-display text-4xl sm:text-5xl font-semibold" style="color: var(--accent-primary);">2028</p>
+              <p class="font-mono text-[10px] uppercase tracking-[0.14em] mt-1.5" style="color: var(--text-muted);">Bennett University</p>
+            </div>
+            <div class="arch-card rounded-lg p-6 text-center">
+              <p class="font-display text-4xl sm:text-5xl font-semibold" style="color: var(--accent-primary);">4</p>
+              <p class="font-mono text-[10px] uppercase tracking-[0.14em] mt-1.5" style="color: var(--text-muted);">Disciplines</p>
+            </div>
+            <div class="arch-card rounded-lg p-6 text-center">
+              <p class="font-display text-4xl sm:text-5xl font-semibold" style="color: var(--accent-primary);">2</p>
+              <p class="font-mono text-[10px] uppercase tracking-[0.14em] mt-1.5" style="color: var(--text-muted);">Tech Tracks</p>
+            </div>
+            <div class="arch-card rounded-lg p-6 text-center">
+              <p class="font-display text-4xl sm:text-5xl font-semibold" style="color: var(--accent-primary);">10+</p>
+              <p class="font-mono text-[10px] uppercase tracking-[0.14em] mt-1.5" style="color: var(--text-muted);">Certifications</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Classical Roman Cornice + Cherry Blossom Crest Divider -->
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="roman-cornice">
+        <div class="cornice-crest">
+          <svg class="w-4 h-4" viewBox="-26 -26 52 52"><use href="#sakura-flower" /></svg>
+          <span class="font-mono text-[10px] tracking-[0.3em]" style="color: var(--accent-primary);">I</span>
+          <svg class="w-4 h-4" viewBox="-26 -26 52 52"><use href="#sakura-flower" /></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         SECTION I — THE FOUR PILLARS (Philosophy)
+         ============================================================ -->
+    <section id="pillars" class="py-20 sm:py-24">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <p class="font-mono text-[11px] uppercase tracking-[0.26em] mb-2" style="color: var(--accent-blush);">I. The Philosophy</p>
+          <h2 class="font-display text-4xl sm:text-5xl font-semibold mb-4" style="color: var(--text-primary);">
+            Four Parts of a <span class="italic">Whole</span>
+          </h2>
+          <p class="text-sm sm:text-base leading-relaxed" style="color: var(--text-muted);">
+            Not four scattered paths, but four pillars of one classical structure—where security protects what engineering builds, design shapes how it feels, and music gives it rhythm.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="roman-arch arch-card p-7 pt-10 text-center flex flex-col items-center">
+            <span class="font-mono text-[11px] tracking-[0.25em] mb-2" style="color: var(--accent-primary);">I.</span>
+            <h3 class="font-display text-2xl sm:text-3xl font-semibold" style="color: var(--text-primary);">Cybersecurity</h3>
+            <p class="font-display italic text-lg mt-1 mb-4" style="color: var(--accent-blush);">&ldquo;The Shield&rdquo;</p>
+            <div class="w-10 h-px mb-4" style="background-color: var(--border-hairline);"></div>
+            <p class="text-xs sm:text-sm leading-relaxed mb-5" style="color: var(--text-muted);">
+              Defending networks and web applications with analytical curiosity and offensive-security discipline.
+            </p>
+            <p class="mt-auto font-mono text-[10px] uppercase tracking-[0.12em]" style="color: var(--text-secondary);">
+              Network Security &middot; Linux &middot; VAPT &middot; Cryptography &middot; Nmap &middot; Wireshark &middot; Burp Suite
+            </p>
+          </div>
+
+          <div class="roman-arch arch-card p-7 pt-10 text-center flex flex-col items-center">
+            <span class="font-mono text-[11px] tracking-[0.25em] mb-2" style="color: var(--accent-primary);">II.</span>
+            <h3 class="font-display text-2xl sm:text-3xl font-semibold" style="color: var(--text-primary);">Software Eng.</h3>
+            <p class="font-display italic text-lg mt-1 mb-4" style="color: var(--accent-blush);">&ldquo;The Architecture&rdquo;</p>
+            <div class="w-10 h-px mb-4" style="background-color: var(--border-hairline);"></div>
+            <p class="text-xs sm:text-sm leading-relaxed mb-5" style="color: var(--text-muted);">
+              Designing reliable, structured software systems grounded in clean logic and computer science fundamentals.
+            </p>
+            <p class="mt-auto font-mono text-[10px] uppercase tracking-[0.12em]" style="color: var(--text-secondary);">
+              C++ &middot; Python &middot; Java &middot; React &middot; MySQL &middot; DSA &middot; OOPS &middot; DBMS
+            </p>
+          </div>
+
+          <div class="roman-arch arch-card p-7 pt-10 text-center flex flex-col items-center">
+            <span class="font-mono text-[11px] tracking-[0.25em] mb-2" style="color: var(--accent-primary);">III.</span>
+            <h3 class="font-display text-2xl sm:text-3xl font-semibold" style="color: var(--text-primary);">Design</h3>
+            <p class="font-display italic text-lg mt-1 mb-4" style="color: var(--accent-blush);">&ldquo;The Form&rdquo;</p>
+            <div class="w-10 h-px mb-4" style="background-color: var(--border-hairline);"></div>
+            <p class="text-xs sm:text-sm leading-relaxed mb-5" style="color: var(--text-muted);">
+              Translating complex products into intuitive interfaces, visual identity systems, and lasting editorial craft.
+            </p>
+            <p class="mt-auto font-mono text-[10px] uppercase tracking-[0.12em]" style="color: var(--text-secondary);">
+              UI/UX &middot; Figma &middot; Branding &middot; Prototypes &middot; @swara.sings
+            </p>
+          </div>
+
+          <div class="roman-arch arch-card p-7 pt-10 text-center flex flex-col items-center">
+            <span class="font-mono text-[11px] tracking-[0.25em] mb-2" style="color: var(--accent-primary);">IV.</span>
+            <h3 class="font-display text-2xl sm:text-3xl font-semibold" style="color: var(--text-primary);">Music</h3>
+            <p class="font-display italic text-lg mt-1 mb-4" style="color: var(--accent-blush);">&ldquo;The Rhythm&rdquo;</p>
+            <div class="w-10 h-px mb-4" style="background-color: var(--border-hairline);"></div>
+            <p class="text-xs sm:text-sm leading-relaxed mb-5" style="color: var(--text-muted);">
+              Vocal covers, layered arrangements, and the expressive cadence that fuels creative problem solving.
+            </p>
+            <p class="mt-auto font-mono text-[10px] uppercase tracking-[0.12em]" style="color: var(--text-secondary);">
+              Vocal Covers &middot; Arrangement &middot; @swara.sings
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="roman-cornice">
+        <div class="cornice-crest">
+          <svg class="w-4 h-4" viewBox="-26 -26 52 52"><use href="#sakura-flower" /></svg>
+          <span class="font-mono text-[10px] tracking-[0.3em]" style="color: var(--accent-primary);">II</span>
+          <svg class="w-4 h-4" viewBox="-26 -26 52 52"><use href="#sakura-flower" /></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         SECTION II — CURATED WORKS (Interactive Filter Tabs)
+         ============================================================ -->
+    <section id="works" class="py-20 sm:py-24">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-[0.26em] mb-2" style="color: var(--accent-blush);">II. Curated Works</p>
+            <h2 class="font-display text-4xl sm:text-5xl font-semibold" style="color: var(--text-primary);">
+              Selected <span class="italic">Archive</span>
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter works">
+            <button onclick="filterWorks('all', this)" class="work-tab pill-active px-4 py-2 rounded-full border font-mono text-[11px] uppercase tracking-[0.14em] transition-all" style="border-color: var(--border-hairline); color: var(--text-muted);">All</button>
+            <button onclick="filterWorks('cyber', this)" class="work-tab px-4 py-2 rounded-full border font-mono text-[11px] uppercase tracking-[0.14em] transition-all" style="border-color: var(--border-hairline); color: var(--text-muted);">Cybersecurity</button>
+            <button onclick="filterWorks('sde', this)" class="work-tab px-4 py-2 rounded-full border font-mono text-[11px] uppercase tracking-[0.14em] transition-all" style="border-color: var(--border-hairline); color: var(--text-muted);">SDE</button>
+            <button onclick="filterWorks('design', this)" class="work-tab px-4 py-2 rounded-full border font-mono text-[11px] uppercase tracking-[0.14em] transition-all" style="border-color: var(--border-hairline); color: var(--text-muted);">Design</button>
+            <button onclick="filterWorks('music', this)" class="work-tab px-4 py-2 rounded-full border font-mono text-[11px] uppercase tracking-[0.14em] transition-all" style="border-color: var(--border-hairline); color: var(--text-muted);">Music</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <article class="work-card arch-card rounded-xl p-6 flex flex-col" data-category="cyber sde">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-display text-3xl italic" style="color: var(--accent-primary);">01</span>
+              <span class="font-mono text-[10px] uppercase tracking-[0.15em] px-2.5 py-1 rounded-full border" style="border-color: var(--border-hairline); background-color: var(--accent-badge-bg); color: var(--text-primary);">
+                Cybersecurity &middot; SDE
+              </span>
+            </div>
+            <h3 class="font-display text-2xl font-semibold mb-2" style="color: var(--text-primary);">PhishGuard</h3>
+            <p class="text-sm leading-relaxed mb-5" style="color: var(--text-muted);">
+              Browser extension engineered for real-time phishing URL detection using heuristic-based detection, external threat APIs, background processing, and interactive popup &amp; warning UI.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mb-6">
+              <span class="font-mono text-[10px] px-2.5 py-1 rounded border" style="border-color: var(--border-hairline); color: var(--text-secondary);">JavaScript</span>
+              <span class="font-mono text-[10px] px-2.5 py-1 rounded border" style="border-color: var(--border-hairline); color: var(--text-secondary);">HTML</span>
+              <span class="font-mono text-[10px] px-2.5 py-1 rounded border" style="border-color: var(--border-hairline); color: var(--text-secondary);">CSS</span>
+            </div>
+            <a href="https://github.com/secura-mist/PhishGuard" target="_blank" rel="noopener noreferrer" class="mt-auto inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] hover:underline underline-offset-4" style="color: var(--accent-primary);">
+              View Repository ↗
+            </a>
+          </article>
+
+          <article class="work-card arch-card rounded-xl p-6 flex flex-col" data-category="sde">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-display text-3xl italic" style="color: var(--accent-primary);">02</span>
+              <span class="font-mono text-[10px] uppercase tracking-[0.15em] px-2.5 py-1 rounded-full border" style="border-color: var(--border-hairline); background-color: var(--accent-badge-bg); color: var(--text-primary);">
+                SDE
+              </span>
+            </div>
+            <h3 class="font-display text-2xl font-semibold mb-2" style="color: var(--text-primary);">StudyMate</h3>
+            <p class="text-sm leading-relaxed mb-5" style="color: var(--text-muted);">
+              Integrated student productivity platform built with Java, React, and MySQL to centralize academic resources and utility tools into a unified interface.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mb-6">
+              <span class="font-mono text-[10px] px-2.5 py-1 rounded border" style="border-color: var(--border-hairline); color: var(--text-secondary);">Java</span>
+              <span class="font-mono text-[10px] px-2.5 py-1 rounded border" style="border-color: var(--border-hairline); color: var(--text-secondary);">React</span>
+              <span class="font-mono text-[10px] px-2.5 py-1 rounded border" style="border-color: var(--border-hairline); color: var(--text-secondary);">MySQL</span>
+            </div>
+            <button onclick="openCaseStudy('studymate')" class="mt-auto text-left inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] hover:underline underline-offset-4" style="color: var(--accent-primary);">
+              Case Study &rarr;
+            </button>
+          </article>
+
+          <article class="work-card arch-card rounded-xl p-6 flex flex-col" data-category="sde">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-display text-3xl italic" style="color: var(--accent-primary);">03</span>
+              <span class="font-mono text-[10px] uppercase tracking-[0.15em] px-2.5 py-1 rounded-full border" style="border-color: var(--border-hairline); background-color: var(--accent-badge-bg); color: var(--text-primary);">
+                SDE
+              </span>
+            </div>
+            <h3 class="font-display text-2xl font-semibold mb-2" style="color: var(--text-primary);">Restaurant Management System</h3>
+            <p class="text-sm leading-relaxed mb-5" style="color: var(--text-muted);">
+              Python application featuring separate administrator and customer interfaces connected through shared database order management.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mb-6">
+              <span class="font-mono text-[10px] px-2.5 py-1 rounded border" style="border-color: var(--border-hairline); color: var(--text-secondary);">Python</span>
+              <span class="font-mono text-[10px] px-2.5 py-1 rounded border" style="border-color: var(--border-hairline); color: var(--text-secondary);">Shared DB</span>
+            </div>
+            <button onclick="openCaseStudy('rms')" class="mt-auto text-left inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] hover:underline underline-offset-4" style="color: var(--accent-primary);">
+              Case Study &rarr;
+            </button>
+          </article>
+
+          <article class="work-card arch-card rounded-xl p-6 flex flex-col" data-category="design">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-display text-3xl italic" style="color: var(--accent-primary);">04</span>
+              <span class="font-mono text-[10px] uppercase tracking-[0.15em] px-2.5 py-1 rounded-full border" style="border-color: var(--border-hairline); background-color: var(--accent-badge-bg); color: var(--text-primary);">
+                Design
+              </span>
+            </div>
+            <h3 class="font-display text-2xl font-semibold mb-2" style="color: var(--text-primary);">Zarva UI/UX &amp; Product Design</h3>
+            <p class="text-sm leading-relaxed mb-5" style="color: var(--text-muted);">
+              Apr 2025 &ndash; Apr 2026. Interactive wireframes, high-fidelity prototypes, and reusable UI components for web and mobile applications.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mb-6">
+              <span class="font-mono text-[10px] px-2.5 py-1 rounded border" style="border-color: var(--border-hairline); color: var(--text-secondary);">Figma</span>
+              <span class="font-mono text-[10px] px-2.5 py-1 rounded border" style="border-color: var(--border-hairline); color: var(--text-secondary);">Prototyping</span>
+            </div>
+            <button onclick="openCaseStudy('zarva')" class="mt-auto text-left inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] hover:underline underline-offset-4" style="color: var(--accent-primary);">
+              View Highlights &rarr;
+            </button>
+          </article>
+
+          <article class="work-card arch-card rounded-xl p-6 flex flex-col" data-category="design">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-display text-3xl italic" style="color: var(--accent-primary);">05</span>
+              <span class="font-mono text-[10px] uppercase tracking-[0.15em] px-2.5 py-1 rounded-full border" style="border-color: var(--border-hairline); background-color: var(--accent-badge-bg); color: var(--text-primary);">
+                Design
+              </span>
+            </div>
+            <h3 class="font-display text-2xl font-semibold mb-2" style="color: var(--text-primary);">Swiss Vogue Creative Direction</h3>
+            <p class="text-sm leading-relaxed mb-5" style="color: var(--text-muted);">
+              Jul 2025 &ndash; Nov 2025. Visual communication materials, branded marketing collaterals, and multi-channel digital campaigns.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mb-6">
+              <span class="font-mono text-[10px] px-2.5 py-1 rounded border" style="border-color: var(--border-hairline); color: var(--text-secondary);">Branding</span>
+              <span class="font-mono text-[10px] px-2.5 py-1 rounded border" style="border-color: var(--border-hairline); color: var(--text-secondary);">Campaigns</span>
+            </div>
+            <button onclick="openCaseStudy('swissvogue')" class="mt-auto text-left inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] hover:underline underline-offset-4" style="color: var(--accent-primary);">
+              View Highlights &rarr;
+            </button>
+          </article>
+
+          <article class="work-card arch-card rounded-xl p-6 flex flex-col" data-category="music">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-display text-3xl italic" style="color: var(--accent-primary);">06</span>
+              <span class="font-mono text-[10px] uppercase tracking-[0.15em] px-2.5 py-1 rounded-full border" style="border-color: var(--border-hairline); background-color: var(--accent-badge-bg); color: var(--text-primary);">
+                Music
+              </span>
+            </div>
+            <h3 class="font-display text-2xl font-semibold mb-2" style="color: var(--text-primary);">Vocal Covers &amp; Music Arrangements</h3>
+            <p class="text-sm leading-relaxed mb-4" style="color: var(--text-muted);">
+              Showcasing vocal performances, covers, and audio arrangement work on Instagram @swara.sings.
+            </p>
+            <div class="flex items-end gap-1.5 h-7 mb-5 px-3 py-1.5 rounded-lg border w-fit" style="border-color: var(--border-hairline); background-color: var(--bg-base);">
+              <span class="audio-bar w-1 h-3 rounded-full" style="background-color: var(--accent-blush);"></span>
+              <span class="audio-bar w-1 h-4 rounded-full" style="background-color: var(--accent-primary);"></span>
+              <span class="audio-bar w-1 h-4 rounded-full" style="background-color: var(--accent-blush);"></span>
+              <span class="audio-bar w-1 h-2.5 rounded-full" style="background-color: var(--accent-primary);"></span>
+              <span class="audio-bar w-1 h-4 rounded-full" style="background-color: var(--accent-blush);"></span>
+              <span class="font-mono text-[10px] uppercase tracking-[0.14em] ml-1.5 self-center" style="color: var(--text-muted);">@swara.sings</span>
+            </div>
+            <button onclick="openCaseStudy('music')" class="mt-auto text-left inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] hover:underline underline-offset-4" style="color: var(--accent-primary);">
+              View Highlights &rarr;
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="roman-cornice">
+        <div class="cornice-crest">
+          <svg class="w-4 h-4" viewBox="-26 -26 52 52"><use href="#sakura-flower" /></svg>
+          <span class="font-mono text-[10px] tracking-[0.3em]" style="color: var(--accent-primary);">III</span>
+          <svg class="w-4 h-4" viewBox="-26 -26 52 52"><use href="#sakura-flower" /></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         SECTION III — EXPERIENCE & ACADEMIC FOUNDATION
+         ============================================================ -->
+    <section id="experience" class="py-20 sm:py-24">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="mb-12">
+          <p class="font-mono text-[11px] uppercase tracking-[0.26em] mb-2" style="color: var(--accent-blush);">III. Experience &amp; Craft</p>
+          <h2 class="font-display text-4xl sm:text-5xl font-semibold" style="color: var(--text-primary);">
+            Experience &amp; <span class="italic">Foundation</span>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+          <div class="arch-card rounded-xl p-7 sm:p-8">
+            <h3 class="font-display text-2xl sm:text-3xl font-semibold mb-6 pb-3 border-b" style="border-color: var(--border-hairline); color: var(--text-primary);">
+              Work Experience
+            </h3>
+            <div class="space-y-8 border-l pl-6 relative" style="border-color: var(--border-strong);">
+              <div class="relative">
+                <span class="absolute -left-[30px] top-1.5 w-3 h-3 rounded-full border" style="background-color: var(--accent-blush); border-color: var(--border-strong);"></span>
+                <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+                  <h4 class="font-display text-2xl font-semibold" style="color: var(--text-primary);">Zarva &mdash; <span class="italic font-normal">UI/UX Designer</span></h4>
+                  <span class="font-mono text-[10px] uppercase tracking-[0.14em]" style="color: var(--text-secondary);">Apr 2025 &ndash; Apr 2026</span>
+                </div>
+                <p class="font-mono text-[10px] uppercase tracking-[0.16em] mb-2" style="color: var(--text-muted);">Greater Noida / Remote</p>
+                <ul class="text-sm space-y-1.5 list-disc list-inside" style="color: var(--text-muted);">
+                  <li>Designed interactive wireframes and high-fidelity prototypes for mobile and web applications.</li>
+                  <li>Translated product specifications into intuitive workflows and reusable UI components.</li>
+                  <li>Collaborated with engineering and marketing teams to align design with technical constraints.</li>
+                </ul>
+              </div>
+
+              <div class="relative">
+                <span class="absolute -left-[30px] top-1.5 w-3 h-3 rounded-full border" style="background-color: var(--accent-blush); border-color: var(--border-strong);"></span>
+                <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+                  <h4 class="font-display text-2xl font-semibold" style="color: var(--text-primary);">Swiss Vogue &mdash; <span class="italic font-normal">Creative Designer</span></h4>
+                  <span class="font-mono text-[10px] uppercase tracking-[0.14em]" style="color: var(--text-secondary);">Jul 2025 &ndash; Nov 2025</span>
+                </div>
+                <p class="font-mono text-[10px] uppercase tracking-[0.16em] mb-2" style="color: var(--text-muted);">Greater Noida, UP</p>
+                <ul class="text-sm space-y-1.5 list-disc list-inside" style="color: var(--text-muted);">
+                  <li>Designed visual communication materials and branded collaterals for multi-channel campaigns.</li>
+                  <li>Managed deliverable timelines across project lifecycles from concept to final release.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="arch-card rounded-xl p-7 sm:p-8 flex flex-col">
+            <h3 class="font-display text-2xl sm:text-3xl font-semibold mb-6 pb-3 border-b" style="border-color: var(--border-hairline); color: var(--text-primary);">
+              Academic Foundation
+            </h3>
+            <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+              <h4 class="font-display text-2xl sm:text-3xl font-semibold" style="color: var(--text-primary);">Bennett University</h4>
+              <span class="font-mono text-[11px] uppercase tracking-[0.18em] px-3 py-1 rounded-full border" style="border-color: var(--border-hairline); color: var(--accent-primary);">
+                2024 &ndash; 2028
+              </span>
+            </div>
+            <p class="text-sm sm:text-base mb-6" style="color: var(--text-secondary);">
+              B.Tech in Computer Science &amp; Engineering (Cybersecurity) &middot; Greater Noida, UP
+            </p>
+
+            <h5 class="font-mono text-[10px] uppercase tracking-[0.2em] mb-3" style="color: var(--text-muted);">Core Coursework</h5>
+            <div class="flex flex-wrap gap-2">
+              <span class="font-mono text-[11px] px-3 py-1.5 rounded border" style="border-color: var(--border-hairline); color: var(--text-primary);">Data Structures &amp; Algorithms</span>
+              <span class="font-mono text-[11px] px-3 py-1.5 rounded border" style="border-color: var(--border-hairline); color: var(--text-primary);">OOP</span>
+              <span class="font-mono text-[11px] px-3 py-1.5 rounded border" style="border-color: var(--border-hairline); color: var(--text-primary);">DBMS</span>
+              <span class="font-mono text-[11px] px-3 py-1.5 rounded border" style="border-color: var(--border-hairline); color: var(--text-primary);">Operating Systems</span>
+              <span class="font-mono text-[11px] px-3 py-1.5 rounded border" style="border-color: var(--border-hairline); color: var(--text-primary);">Computer Networks</span>
+              <span class="font-mono text-[11px] px-3 py-1.5 rounded border" style="border-color: var(--border-hairline); color: var(--text-primary);">Network Security</span>
+              <span class="font-mono text-[11px] px-3 py-1.5 rounded border" style="border-color: var(--border-hairline); color: var(--text-primary);">Cryptography</span>
+              <span class="font-mono text-[11px] px-3 py-1.5 rounded border" style="border-color: var(--border-hairline); color: var(--text-primary);">System Security</span>
+              <span class="font-mono text-[11px] px-3 py-1.5 rounded border" style="border-color: var(--border-hairline); color: var(--text-primary);">Software Engineering</span>
+              <span class="font-mono text-[11px] px-3 py-1.5 rounded border" style="border-color: var(--border-hairline); color: var(--text-primary);">Computer Architecture</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="roman-cornice">
+        <div class="cornice-crest">
+          <svg class="w-4 h-4" viewBox="-26 -26 52 52"><use href="#sakura-flower" /></svg>
+          <span class="font-mono text-[10px] tracking-[0.3em]" style="color: var(--accent-primary);">IV</span>
+          <svg class="w-4 h-4" viewBox="-26 -26 52 52"><use href="#sakura-flower" /></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         SECTION IV — CREDENTIALS & CERTIFICATIONS
+         ============================================================ -->
+    <section id="credentials" class="py-20 sm:py-24">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-[0.26em] mb-2" style="color: var(--accent-blush);">IV. Credentials</p>
+            <h2 class="font-display text-4xl sm:text-5xl font-semibold" style="color: var(--text-primary);">
+              Certifications &amp; <span class="italic">Honors</span>
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button onclick="filterCerts('all', this)" class="cert-tab pill-active px-4 py-2 rounded-full border font-mono text-[11px] uppercase tracking-[0.14em] transition-all" style="border-color: var(--border-hairline); color: var(--text-muted);">All</button>
+            <button onclick="filterCerts('cyber', this)" class="cert-tab px-4 py-2 rounded-full border font-mono text-[11px] uppercase tracking-[0.14em] transition-all" style="border-color: var(--border-hairline); color: var(--text-muted);">Cybersecurity</button>
+            <button onclick="filterCerts('sde', this)" class="cert-tab px-4 py-2 rounded-full border font-mono text-[11px] uppercase tracking-[0.14em] transition-all" style="border-color: var(--border-hairline); color: var(--text-muted);">Software Engineering</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="cert-card arch-card rounded-lg p-5 reveal reveal-up" data-track="cyber">
+            <p class="font-mono text-[10px] uppercase tracking-[0.18em] mb-1" style="color: var(--text-secondary);">Cisco &middot; Cybersecurity</p>
+            <h3 class="font-display text-xl font-semibold" style="color: var(--text-primary);">Cisco Junior Cybersecurity Analyst</h3>
+          </div>
+
+          <div class="cert-card arch-card rounded-lg p-5 reveal reveal-up" data-track="cyber">
+            <p class="font-mono text-[10px] uppercase tracking-[0.18em] mb-1" style="color: var(--text-secondary);">Cisco &middot; Cybersecurity</p>
+            <h3 class="font-display text-xl font-semibold" style="color: var(--text-primary);">Cisco Linux Essentials</h3>
+          </div>
+
+          <div class="cert-card arch-card rounded-lg p-5 reveal reveal-up" data-track="cyber">
+            <p class="font-mono text-[10px] uppercase tracking-[0.18em] mb-1" style="color: var(--text-secondary);">IBM &middot; Cybersecurity</p>
+            <h3 class="font-display text-xl font-semibold" style="color: var(--text-primary);">IBM Cybersecurity Essentials</h3>
+          </div>
+
+          <div class="cert-card arch-card rounded-lg p-5 reveal reveal-up" data-track="cyber">
+            <p class="font-mono text-[10px] uppercase tracking-[0.18em] mb-1" style="color: var(--text-secondary);">Deloitte &middot; Cybersecurity</p>
+            <h3 class="font-display text-xl font-semibold" style="color: var(--text-primary);">Deloitte Cyber Job Simulation</h3>
+          </div>
+
+          <div class="cert-card arch-card rounded-lg p-5 reveal reveal-up" data-track="cyber sde">
+            <p class="font-mono text-[10px] uppercase tracking-[0.18em] mb-1" style="color: var(--text-secondary);">Google &middot; Both Tracks</p>
+            <h3 class="font-display text-xl font-semibold" style="color: var(--text-primary);">Google Computer Networking</h3>
+          </div>
+
+          <div class="cert-card arch-card rounded-lg p-5 reveal reveal-up" data-track="cyber sde">
+            <p class="font-mono text-[10px] uppercase tracking-[0.18em] mb-1" style="color: var(--text-secondary);">Google &middot; Both Tracks</p>
+            <h3 class="font-display text-xl font-semibold" style="color: var(--text-primary);">Google Operating Systems</h3>
+          </div>
+
+          <div class="cert-card arch-card rounded-lg p-5 reveal reveal-up" data-track="sde">
+            <p class="font-mono text-[10px] uppercase tracking-[0.18em] mb-1" style="color: var(--text-secondary);">Saylor&rsquo;s Academy &middot; SDE</p>
+            <h3 class="font-display text-xl font-semibold" style="color: var(--text-primary);">Saylor&rsquo;s Academy DSA</h3>
+          </div>
+
+          <div class="cert-card arch-card rounded-lg p-5 reveal reveal-up" data-track="sde">
+            <p class="font-mono text-[10px] uppercase tracking-[0.18em] mb-1" style="color: var(--text-secondary);">Infosys &middot; SDE</p>
+            <h3 class="font-display text-xl font-semibold" style="color: var(--text-primary);">Infosys Java Programming Fundamentals</h3>
+          </div>
+
+          <div class="cert-card arch-card rounded-lg p-5 reveal reveal-up" data-track="sde">
+            <p class="font-mono text-[10px] uppercase tracking-[0.18em] mb-1" style="color: var(--text-secondary);">Infosys &middot; SDE</p>
+            <h3 class="font-display text-xl font-semibold" style="color: var(--text-primary);">Infosys Python Programming Fundamentals</h3>
+          </div>
+
+          <div class="cert-card arch-card rounded-lg p-5 reveal reveal-up" data-track="sde">
+            <p class="font-mono text-[10px] uppercase tracking-[0.18em] mb-1" style="color: var(--text-secondary);">Infosys &middot; SDE</p>
+            <h3 class="font-display text-xl font-semibold" style="color: var(--text-primary);">Infosys React Native</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="roman-cornice">
+        <div class="cornice-crest">
+          <svg class="w-4 h-4" viewBox="-26 -26 52 52"><use href="#sakura-flower" /></svg>
+          <span class="font-mono text-[10px] tracking-[0.3em]" style="color: var(--accent-primary);">V</span>
+          <svg class="w-4 h-4" viewBox="-26 -26 52 52"><use href="#sakura-flower" /></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         SECTION V — CORRESPONDENCE (FOOTER)
+         ============================================================ -->
+    <footer id="correspondence" class="py-20 sm:py-24">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8">
+        <div class="roman-arch arch-card p-8 sm:p-14 text-center relative overflow-hidden">
+          <p class="font-mono text-[11px] uppercase tracking-[0.26em] mb-2" style="color: var(--accent-blush);">V. Correspondence</p>
+          <h2 class="font-display text-4xl sm:text-6xl font-semibold mb-4" style="color: var(--text-primary);">
+            Let&rsquo;s Work <span class="italic">Together</span>
+          </h2>
+          <p class="text-sm sm:text-base max-w-lg mx-auto mb-10" style="color: var(--text-muted);">
+            Open to Cybersecurity, Software Engineering, and UI/UX internships, as well as creative &amp; musical collaborations.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10 text-left">
+            <a href="mailto:purohitmishthi30@gmail.com" class="rounded-lg p-4 border block transition-opacity hover:opacity-85" style="border-color: var(--border-hairline); background-color: var(--bg-base);">
+              <p class="font-mono text-[10px] uppercase tracking-[0.18em] mb-1" style="color: var(--text-secondary);">Email</p>
+              <p class="text-sm break-all" style="color: var(--text-primary);">purohitmishthi30@gmail.com</p>
+            </a>
+            <a href="tel:+917974755118" class="rounded-lg p-4 border block transition-opacity hover:opacity-85" style="border-color: var(--border-hairline); background-color: var(--bg-base);">
+              <p class="font-mono text-[10px] uppercase tracking-[0.18em] mb-1" style="color: var(--text-secondary);">Phone</p>
+              <p class="text-sm" style="color: var(--text-primary);">+91 79747-55118</p>
+            </a>
+            <div class="rounded-lg p-4 border" style="border-color: var(--border-hairline); background-color: var(--bg-base);">
+              <p class="font-mono text-[10px] uppercase tracking-[0.18em] mb-1" style="color: var(--text-secondary);">Location</p>
+              <p class="text-sm" style="color: var(--text-primary);">Greater Noida, UP &mdash; 201310</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-6 font-mono text-[11px] uppercase tracking-[0.2em]" style="color: var(--accent-primary);">
+            <a href="https://github.com/secura-mist" target="_blank" rel="noopener noreferrer" class="hover:underline underline-offset-4">GitHub</a>
+            <a href="https://www.linkedin.com/in/mishthi-purohit" target="_blank" rel="noopener noreferrer" class="hover:underline underline-offset-4">LinkedIn</a>
+            <a href="https://instagram.com/swara.sings" target="_blank" rel="noopener noreferrer" class="hover:underline underline-offset-4">@swara.sings</a>
+          </div>
+        </div>
+
+        <p class="text-center font-mono text-[10px] uppercase tracking-[0.22em] mt-10" style="color: var(--text-muted);">
+          &#10047; Mishthi Purohit (Swara) &middot; Editorial Neo-Romanticism &times; Old Roman Architecture &copy; 2026 &#10047;
+        </p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ============================================================
+       CASE STUDY / HIGHLIGHTS MODAL
+       ============================================================ -->
+  <div id="case-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="arch-card rounded-2xl max-w-xl w-full p-7 sm:p-8 relative max-h-[90vh] overflow-y-auto">
+      <button onclick="closeCaseStudy()" aria-label="Close modal" class="absolute top-5 right-5 w-9 h-9 rounded-full border font-mono text-base" style="border-color: var(--border-hairline); color: var(--text-primary);">
+        &times;
+      </button>
+      <p id="case-tag" class="font-mono text-[10px] uppercase tracking-[0.22em] mb-2" style="color: var(--accent-blush);"></p>
+      <h3 id="case-title" class="font-display text-3xl font-semibold mb-4" style="color: var(--text-primary);"></h3>
+      <p id="case-desc" class="text-sm leading-relaxed mb-5" style="color: var(--text-muted);"></p>
+      <div class="border-t pt-4" style="border-color: var(--border-hairline);">
+        <p class="font-mono text-[10px] uppercase tracking-[0.18em] mb-2" style="color: var(--text-secondary);">Key Highlights</p>
+        <ul id="case-bullets" class="text-sm space-y-2 list-disc list-inside" style="color: var(--text-primary);"></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       DUAL RESUME MODAL
+       ============================================================ -->
+  <div id="resume-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="arch-card rounded-2xl max-w-2xl w-full p-7 sm:p-8 relative max-h-[90vh] overflow-y-auto">
+      <button onclick="closeResumeModal()" aria-label="Close resume modal" class="absolute top-5 right-5 w-9 h-9 rounded-full border font-mono text-base" style="border-color: var(--border-hairline); color: var(--text-primary);">
+        &times;
+      </button>
+      <p class="font-mono text-[10px] uppercase tracking-[0.22em] mb-1" style="color: var(--accent-blush);">Dual Track Preview</p>
+      <h3 class="font-display text-3xl font-semibold mb-5" style="color: var(--text-primary);">Tailored <span class="italic">Resumes</span></h3>
+
+      <div class="flex flex-wrap gap-2 mb-6">
+        <button id="r-tab-cyber" onclick="setResumeTrack('cyber')" class="pill-active px-4 py-2 rounded-full border font-mono text-[11px] uppercase tracking-[0.14em]" style="border-color: var(--border-hairline);">
+          Cybersecurity Resume
+        </button>
+        <button id="r-tab-sde" onclick="setResumeTrack('sde')" class="px-4 py-2 rounded-full border font-mono text-[11px] uppercase tracking-[0.14em]" style="border-color: var(--border-hairline); color: var(--text-muted);">
+          SDE Resume
+        </button>
+      </div>
+
+      <div id="r-body-cyber" class="space-y-4 text-sm">
+        <p style="color: var(--text-primary);">
+          Computer Science Engineering undergraduate specializing in Cybersecurity with core competencies in network security, Linux administration, and system vulnerability assessment. Focused on offensive security and building practical software solutions to secure web applications and networks.
+        </p>
+        <div class="border-t pt-3" style="border-color: var(--border-hairline);">
+          <p class="font-mono text-[10px] uppercase tracking-[0.16em] mb-1" style="color: var(--text-secondary);">Skills &amp; Tools</p>
+          <p style="color: var(--text-muted);">Python, C++, Java, JavaScript &middot; Linux, Shell Scripting &middot; Network Security, Cryptography, System Security &middot; TCP/IP, DNS, HTTP/HTTPS &middot; Nmap, Wireshark, Burp Suite</p>
+        </div>
+        <div class="border-t pt-3" style="border-color: var(--border-hairline);">
+          <p class="font-mono text-[10px] uppercase tracking-[0.16em] mb-1" style="color: var(--text-secondary);">Certifications</p>
+          <p style="color: var(--text-muted);">Cisco Junior Cybersecurity Analyst &middot; Cisco Linux Essentials &middot; IBM Cybersecurity Essentials &middot; Deloitte Cyber Job Simulation &middot; Google Computer Networking &middot; Google Operating System</p>
+        </div>
+      </div>
+
+      <div id="r-body-sde" class="hidden space-y-4 text-sm">
+        <p style="color: var(--text-primary);">
+          Computer Science Engineering undergraduate at Bennett University skilled in Java, Python, C++, and React. Passionate about building practical applications and applying core software engineering principles to deliver reliable solutions.
+        </p>
+        <div class="border-t pt-3" style="border-color: var(--border-hairline);">
+          <p class="font-mono text-[10px] uppercase tracking-[0.16em] mb-1" style="color: var(--text-secondary);">Skills &amp; Tools</p>
+          <p style="color: var(--text-muted);">C++, Python, Java, HTML, CSS, React, MySQL &middot; DSA, OOPS, DBMS, Software Engineering &middot; Git, GitHub, VS Code</p>
+        </div>
+        <div class="border-t pt-3" style="border-color: var(--border-hairline);">
+          <p class="font-mono text-[10px] uppercase tracking-[0.16em] mb-1" style="color: var(--text-secondary);">Certifications</p>
+          <p style="color: var(--text-muted);">Saylor&rsquo;s Academy DSA &middot; Infosys Java Programming Fundamentals &middot; Infosys Python Programming Fundamentals &middot; Infosys React Native &middot; Google Operating Systems &middot; Google Computer Networking</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       JAVASCRIPT (Sakura Petals, Theme Toggle, Filters & Modals)
+       ============================================================ -->
+  <script>
+    // 1. Gently Drifting Cherry Blossom Petals
+    (function spawnSakuraPetals() {
+      const layer = document.getElementById('petals-layer');
+      const count = 18;
+      for (let i = 0; i < count; i++) {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'sakura-petal';
+        const size = 12 + Math.random() * 11;
+        const left = Math.random() * 100;
+        const duration = 11 + Math.random() * 10;
+        const delay = Math.random() * -18;
+        const driftX = (Math.random() > 0.5 ? 1 : -1) * (28 + Math.random() * 55);
+
+        wrapper.style.left = `${left}vw`;
+        wrapper.style.width = `${size}px`;
+        wrapper.style.height = `${size}px`;
+        wrapper.style.animationDuration = `${duration}s`;
+        wrapper.style.animationDelay = `${delay}s`;
+        wrapper.style.setProperty('--drift-x', `${driftX}px`);
+
+        wrapper.innerHTML = `
+          <svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none">
+            <path d="M12 2 C15 6, 20 8, 19 14 C18 19, 14 21, 12 22 C10 21, 6 19, 5 14 C4 8, 9 6, 12 2Z"
+                  fill="${i % 2 === 0 ? 'var(--petal-main)' : 'var(--petal-mid)'}" opacity="0.88" />
+          </svg>
+        `;
+        layer.appendChild(wrapper);
+      }
+    })();
+
+    // 2. Dual Theme Toggle (Saved in localStorage)
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      const sun = document.getElementById('icon-sun');
+      const moon = document.getElementById('icon-moon');
+      if (theme === 'light') {
+        sun.classList.add('hidden');
+        moon.classList.remove('hidden');
+      } else {
+        sun.classList.remove('hidden');
+        moon.classList.add('hidden');
+      }
+      localStorage.setItem('mishthi-theme', theme);
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    }
+
+    (function initTheme() {
+      const saved = localStorage.getItem('mishthi-theme');
+      if (saved === 'light' || saved === 'dark') {
+        applyTheme(saved);
+      }
+    })();
+
+    // 3. Curated Works Filter
+    function filterWorks(category, btnEl) {
+      document.querySelectorAll('.work-tab').forEach((b) => b.classList.remove('pill-active'));
+      btnEl.classList.add('pill-active');
+
+      document.querySelectorAll('.work-card').forEach((card) => {
+        const cats = card.getAttribute('data-category') || '';
+        card.classList.toggle('filtered-out', !(category === 'all' || cats.includes(category)));
+      });
+    }
+
+    // 4. Certifications Track Toggle
+    function filterCerts(track, btnEl) {
+      document.querySelectorAll('.cert-tab').forEach((b) => b.classList.remove('pill-active'));
+      btnEl.classList.add('pill-active');
+
+      document.querySelectorAll('.cert-card').forEach((card) => {
+        const tracks = card.getAttribute('data-track') || '';
+        card.classList.toggle('filtered-out', !(track === 'all' || tracks.includes(track)));
+      });
+    }
+
+    // 5. Case Study / Highlights Modal Data
+    const CASE_STUDIES = {
+      studymate: {
+        tag: 'SDE · Full-Stack Platform',
+        title: 'StudyMate',
+        desc: 'An integrated student productivity platform built with Java, React, and MySQL to centralize academic resources and everyday utility tools into a unified workspace.',
+        bullets: [
+          'Architected a React frontend paired with Java and MySQL backend data management.',
+          'Structured multiple academic workflows into a single accessible interface.',
+          'Designed to simplify resource organization and reduce context switching for students.'
+        ]
+      },
+      rms: {
+        tag: 'SDE · Python Application',
+        title: 'Restaurant Management System',
+        desc: 'A Python-based restaurant management application supporting separate administrator and customer interfaces connected through shared database functionality.',
+        bullets: [
+          'Built distinct customer ordering and administrator management views.',
+          'Implemented shared database functionality to synchronize orders in real time.',
+          'Streamlined communication between customers and restaurant operations.'
+        ]
+      },
+      zarva: {
+        tag: 'Design · Apr 2025 – Apr 2026',
+        title: 'Zarva UI/UX & Product Design',
+        desc: 'Led UI/UX design efforts across web and mobile applications, turning complex product requirements into intuitive workflows and reusable components.',
+        bullets: [
+          'Created interactive wireframes and high-fidelity prototypes.',
+          'Built responsive, reusable UI components for web and mobile layouts.',
+          'Collaborated closely with development and marketing teams to match technical constraints.'
+        ]
+      },
+      swissvogue: {
+        tag: 'Design · Jul 2025 – Nov 2025',
+        title: 'Swiss Vogue Creative Direction',
+        desc: 'Directed visual communication assets and branded marketing collaterals for multi-channel digital campaigns.',
+        bullets: [
+          'Produced cohesive brand identity assets across digital channels.',
+          'Coordinated visual deliverables from initial concept through final release.',
+          'Managed project timelines to consistently meet release schedules.'
+        ]
+      },
+      music: {
+        tag: 'Music · @swara.sings',
+        title: 'Vocal Covers & Music Arrangements',
+        desc: 'A curated creative archive on Instagram (@swara.sings) dedicated to vocal performances, covers, and audio arrangement.',
+        bullets: [
+          'Featuring vocal covers and expressive creative interpretations.',
+          'Highlighting arrangement and creative musical balance.',
+          'Visit @swara.sings on Instagram for the latest performances.'
+        ]
+      }
+    };
+
+    function openCaseStudy(key) {
+      const data = CASE_STUDIES[key];
+      if (!data) return;
+      document.getElementById('case-tag').textContent = data.tag;
+      document.getElementById('case-title').textContent = data.title;
+      document.getElementById('case-desc').textContent = data.desc;
+      document.getElementById('case-bullets').innerHTML = data.bullets.map((b) => `<li>${b}</li>`).join('');
+      document.getElementById('case-modal').classList.remove('hidden');
+    }
+
+    function closeCaseStudy() {
+      document.getElementById('case-modal').classList.add('hidden');
+    }
+
+    // 6. Dual Resume Modal
+    function openResumeModal(track) {
+      document.getElementById('resume-modal').classList.remove('hidden');
+      setResumeTrack(track);
+    }
+
+    function closeResumeModal() {
+      document.getElementById('resume-modal').classList.add('hidden');
+    }
+
+    function setResumeTrack(track) {
+      const isCyber = track === 'cyber';
+      document.getElementById('r-body-cyber').classList.toggle('hidden', !isCyber);
+      document.getElementById('r-body-sde').classList.toggle('hidden', isCyber);
+      document.getElementById('r-tab-cyber').classList.toggle('pill-active', isCyber);
+      document.getElementById('r-tab-sde').classList.toggle('pill-active', !isCyber);
+    }
+
+    ['case-modal', 'resume-modal'].forEach((id) => {
+      document.getElementById(id).addEventListener('click', (e) => {
+        if (e.target.id === id) {
+          document.getElementById(id).classList.add('hidden');
+        }
+      });
+    });
+
+    // 7. Scroll-Triggered Reveal Animations & Subtle Wordmark Parallax
+    (function initScrollAnimations() {
+      document.querySelectorAll('#pillars .arch-card, #works .work-card, #experience .arch-card').forEach((el, idx) => {
+        if (!el.classList.contains('reveal')) {
+          el.classList.add('reveal', 'reveal-up');
+        }
+        el.style.transitionDelay = `${(idx % 4) * 85}ms`;
+      });
+
+      document.querySelectorAll('#credentials .cert-card').forEach((el, idx) => {
+        el.style.transitionDelay = `${(idx % 3) * 70}ms`;
+      });
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      );
+
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+      const wordmark = document.getElementById('hero-wordmark');
+      if (wordmark) {
+        window.addEventListener(
+          'scroll',
+          () => {
+            const y = window.scrollY;
+            if (y < window.innerHeight * 1.2) {
+              wordmark.style.transform = `translate3d(0, calc(-50% + ${y * 0.22}px), 0)`;
+            }
+          },
+          { passive: true }
+        );
+      }
+    })();
+  </script>
+</body>
+</html>
